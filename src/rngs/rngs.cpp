@@ -21,6 +21,8 @@ CK_DLL_MFUN(rings_setModel);
 CK_DLL_MFUN(rings_getModel);
 CK_DLL_MFUN(rings_setNote);
 CK_DLL_MFUN(rings_getNote);
+CK_DLL_MFUN(rings_setPartials);
+CK_DLL_MFUN(rings_getPartials);
 CK_DLL_MFUN(rings_setPolyphony);
 CK_DLL_MFUN(rings_getPolyphony);
 CK_DLL_MFUN(rings_setPosition);
@@ -58,6 +60,10 @@ CK_DLL_QUERY(Rings) {
 	QUERY->add_mfun(QUERY, rings_setPolyphony, "void", "polyphony");
 	QUERY->add_arg(QUERY, "int", "arg");
 	QUERY->add_mfun(QUERY, rings_getPolyphony, "int", "polyphony");
+
+	QUERY->add_mfun(QUERY, rings_setPartials, "void", "partials");
+	QUERY->add_arg(QUERY, "int", "arg");
+	QUERY->add_mfun(QUERY, rings_getPartials, "int", "partials");
 
 	QUERY->add_mfun(QUERY, rings_setModel, "void", "model");
 	QUERY->add_arg(QUERY, "int", "arg");
@@ -183,6 +189,11 @@ CK_DLL_MFUN(rings_setPolyphony) {
 	x->string_synth.set_polyphony(GET_NEXT_INT(ARGS));
 }
 
+CK_DLL_MFUN(rings_setPartials) {
+	RingsData* x = (RingsData*)OBJ_MEMBER_INT(SELF, rings_data_offset);
+	x->part.set_max_partials(GET_NEXT_INT(ARGS));
+}
+
 CK_DLL_MFUN(rings_setModel) {
 	RingsData* x = (RingsData*)OBJ_MEMBER_INT(SELF, rings_data_offset);
 	int model = GET_NEXT_INT(ARGS);
@@ -238,6 +249,11 @@ CK_DLL_MFUN(rings_setInternalExciter) {
 CK_DLL_MFUN(rings_getPolyphony) {
 	RingsData* x = (RingsData*)OBJ_MEMBER_INT(SELF, rings_data_offset);
 	RETURN->v_int = x->part.polyphony();
+}
+
+CK_DLL_MFUN(rings_getPartials) {
+	RingsData* x = (RingsData*)OBJ_MEMBER_INT(SELF, rings_data_offset);
+	RETURN->v_int = x->part.max_partials();
 }
 
 CK_DLL_MFUN(rings_getModel) {

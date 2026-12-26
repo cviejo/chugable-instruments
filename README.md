@@ -46,6 +46,20 @@ rngs.gain(0.5);  // safety first
 
 See also the `examples` directory.
 
+### Fewer partials
+
+The modal resonator (model 0) uses up to 60 partials. Fewer is lighter on the CPU, and mostly takes brightness off the attack of low notes:
+
+```chuck
+24 => rngs.partials;  // 2 to 60, even, default 60
+```
+
+Changing it cuts off what's ringing. The other models ignore it.
+
+## Changes to the Mutable Instruments code
+
+The `eurorack` and `parasites` submodules point to the original repositories. Our changes to them live in `patches/` and are applied by `make`. See [patches/README.md](patches/README.md).
+
 ## Contributing
 
 Yes please! I'm mostly adding the modules and platforms I use, feel free to open a PR to add more. See the current modules for reference.

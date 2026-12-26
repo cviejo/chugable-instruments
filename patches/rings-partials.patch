@@ -1,0 +1,60 @@
+diff --git a/rings/dsp/part.cc b/rings/dsp/part.cc
+index 60b1c4d..09c91b4 100644
+--- a/rings/dsp/part.cc
++++ b/rings/dsp/part.cc
+@@ -44,6 +44,7 @@ void Part::Init(uint16_t* reverb_buffer) {
+   
+   bypass_ = false;
+   polyphony_ = 1;
++  max_partials_ = kMaxPartials;
+   model_ = RESONATOR_MODEL_MODAL;
+   dirty_ = true;
+   
+@@ -72,7 +73,7 @@ void Part::ConfigureResonators() {
+   switch (model_) {
+     case RESONATOR_MODEL_MODAL:
+       {
+-        int32_t resolution = 64 / polyphony_ - 4;
++        int32_t resolution = min(64 / polyphony_ - 4, max_partials_);
+         for (int32_t i = 0; i < polyphony_; ++i) {
+           resonator_[i].Init();
+           resonator_[i].set_resolution(resolution);
+diff --git a/rings/dsp/part.h b/rings/dsp/part.h
+index 39af806..ed1bb66 100644
+--- a/rings/dsp/part.h
++++ b/rings/dsp/part.h
+@@ -62,6 +62,7 @@ enum ResonatorModel {
+ 
+ const int32_t kMaxPolyphony = 4;
+ const int32_t kNumStrings = kMaxPolyphony * 2;
++const int32_t kMaxPartials = kMaxModes - 4;
+ 
+ class Part {
+  public:
+@@ -91,6 +92,18 @@ class Part {
+     dirty_ = true;
+   }
+   
++  // Upper limit for the partials of the modal resonator. Polyphony lowers it
++  // further. Always even, because the resonator renders them in pairs.
++  inline int32_t max_partials() const { return max_partials_; }
++  inline void set_max_partials(int32_t max_partials) {
++    max_partials = std::max(int32_t(2), std::min(max_partials, kMaxPartials));
++    max_partials -= max_partials & 1;
++    if (max_partials != max_partials_) {
++      max_partials_ = max_partials;
++      dirty_ = dirty_ || model_ == RESONATOR_MODEL_MODAL;
++    }
++  }
++  
+   inline ResonatorModel model() const { return model_; }
+   inline void set_model(ResonatorModel model) {
+     if (model != model_) {
+@@ -159,6 +172,7 @@ class Part {
+   int32_t active_voice_;
+   uint32_t step_counter_;
+   int32_t polyphony_;
++  int32_t max_partials_;
+   
+   Resonator resonator_[kMaxPolyphony];
+   String string_[kNumStrings];

@@ -17,4 +17,9 @@ FLAGS+=-I$(mi) \
 	-I$(mi)/stmlib \
 	-I$(mi)/rings
 
+# Our changes to the Mutable Instruments code, see patches/README.md.
+# Does nothing when already applied.
+patch=../patches/rings-partials.patch
+$(shell git -C $(mi) apply --check $(patch) 2>/dev/null && git -C $(mi) apply $(patch))
+
 include ../common/makefile
