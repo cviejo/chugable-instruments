@@ -86,6 +86,14 @@ The modal resonator (model 0) uses up to 60 partials. Fewer is lighter on the CP
 
 Changing it cuts off what's ringing. The other models ignore it.
 
+## Known issues
+
+OnsetDetector hasn't had the same rework as the other ports yet:
+
+- It has two outputs but only writes the left one. Use `event`, or `chan(0)` for the signal.
+- It runs one sample at a time instead of in blocks like the module, so it may trigger differently from the original.
+- Its makefile doesn't use the shared `src/common/port.mk` yet.
+
 ## Changes to the Mutable Instruments code
 
 The `eurorack` and `parasites` submodules point to the original repositories. Our changes to them live in `patches/` and are applied by `make`. See [patches/README.md](patches/README.md).

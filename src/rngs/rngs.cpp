@@ -227,7 +227,7 @@ CK_DLL_QUERY(Rings) {
 	AddProperty(QUERY, rings_setNote, rings_getNote, "float", "note",
 	            "MIDI note, 0 to 127, fractions allowed. Default 48. Pitch is note + tonic + fm.");
 	AddProperty(QUERY, rings_setTonic, rings_getTonic, "float", "tonic",
-	            "Transpose in semitones, -48 to 72. Default 0. Pitch is note + tonic + fm.");
+	            "Transpose in semitones, -48 to 103. Default 0. Pitch is note + tonic + fm.");
 	AddProperty(QUERY, rings_setFM, rings_getFM, "float", "fm",
 	            "Pitch offset in semitones, -48 to 48. Default 0. Pitch is note + tonic + fm.");
 
@@ -408,7 +408,7 @@ CK_DLL_MFUN(rings_getNote) { RETURN->v_float = GetData(SELF, API)->state.note; }
 
 CK_DLL_MFUN(rings_setTonic) {
 	RingsData* x = GetData(SELF, API);
-	RETURN->v_float = SetTonicFm(x, &x->state.tonic, ARGS, -48.0f, 72.0f);
+	RETURN->v_float = SetTonicFm(x, &x->state.tonic, ARGS, -48.0f, 103.0f);
 }
 
 CK_DLL_MFUN(rings_getTonic) { RETURN->v_float = GetData(SELF, API)->state.tonic; }
