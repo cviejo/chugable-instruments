@@ -6,3 +6,5 @@ ignore.*
 *.chug
 
 .DS_Store
+
+build/

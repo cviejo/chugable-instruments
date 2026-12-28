@@ -1,4 +1,4 @@
-CHUGINS=clds cldsp rngs onset-detector
+CHUGINS=clds cldsp rngs onset-detector plts lmnts wrps brds
 
 current:
 	@echo "[chugins build]: please use one of the following configurations:"
