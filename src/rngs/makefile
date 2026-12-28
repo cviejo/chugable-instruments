@@ -1,25 +1,20 @@
 CHUGIN_NAME=Rngs
 
-mi=../../eurorack
+SOURCES=src/rngs/rngs.cpp \
+	eurorack/stmlib/utils/random.cc \
+	eurorack/stmlib/dsp/units.cc \
+	eurorack/rings/dsp/fm_voice.cc \
+	eurorack/rings/dsp/part.cc \
+	eurorack/rings/dsp/string_synth_part.cc \
+	eurorack/rings/dsp/string.cc \
+	eurorack/rings/dsp/resonator.cc \
+	eurorack/rings/resources.cc
 
-CXX_MODULES=rngs.cpp
-
-CC_MODULES=$(mi)/stmlib/utils/random.cc \
-	$(mi)/stmlib/dsp/units.cc \
-	$(mi)/rings/dsp/fm_voice.cc \
-	$(mi)/rings/dsp/part.cc \
-	$(mi)/rings/dsp/string_synth_part.cc \
-	$(mi)/rings/dsp/string.cc \
-	$(mi)/rings/dsp/resonator.cc \
-	$(mi)/rings/resources.cc
-
-FLAGS+=-I$(mi) \
-	-I$(mi)/stmlib \
-	-I$(mi)/rings
+INCLUDES=eurorack
 
 # Our changes to the Mutable Instruments code, see patches/README.md.
 # Does nothing when already applied.
 patch=../patches/rings-partials.patch
-$(shell git -C $(mi) apply --check $(patch) 2>/dev/null && git -C $(mi) apply $(patch))
+$(shell git -C ../../eurorack apply --check $(patch) 2>/dev/null && git -C ../../eurorack apply $(patch))
 
-include ../common/makefile
+include ../common/port.mk

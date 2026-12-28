@@ -1,22 +1,17 @@
 CHUGIN_NAME=CldsP
 
-CXX_MODULES=cldsp.cpp
+SOURCES=src/cldsp/cldsp.cpp \
+	parasites/stmlib/utils/random.cc \
+	parasites/stmlib/dsp/atan.cc \
+	parasites/stmlib/dsp/units.cc \
+	parasites/clouds/dsp/correlator.cc \
+	parasites/clouds/dsp/granular_processor.cc \
+	parasites/clouds/dsp/mu_law.cc \
+	parasites/clouds/dsp/pvoc/frame_transformation.cc \
+	parasites/clouds/dsp/pvoc/phase_vocoder.cc \
+	parasites/clouds/dsp/pvoc/stft.cc \
+	parasites/clouds/resources.cc
 
-mi=../../parasites
+INCLUDES=parasites
 
-CC_MODULES=$(mi)/stmlib/utils/random.cc \
-	$(mi)/stmlib/dsp/atan.cc \
-	$(mi)/stmlib/dsp/units.cc \
-	$(mi)/clouds/dsp/correlator.cc \
-	$(mi)/clouds/dsp/granular_processor.cc \
-	$(mi)/clouds/dsp/mu_law.cc \
-	$(mi)/clouds/dsp/pvoc/frame_transformation.cc \
-	$(mi)/clouds/dsp/pvoc/phase_vocoder.cc \
-	$(mi)/clouds/dsp/pvoc/stft.cc \
-	$(mi)/clouds/resources.cc
-
-FLAGS+=-I$(mi) \
-	-I$(mi)/stmlib \
-	-I$(mi)/clouds
-
-include ../common/makefile
+include ../common/port.mk
