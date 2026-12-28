@@ -6,6 +6,10 @@ mutable-instruments for chuck. Currently includes:
 -  Clouds Parasites (CldsP)
 -  OnsetDetector (OnsetDetector)
 -  Rings (Rngs)
+-  Plaits (Plts)
+-  Elements (Lmnts)
+-  Warps (Wrps)
+-  Braids (Brds)
 
 ## Installation
 
@@ -33,7 +37,7 @@ adc => Rngs rngs => dac;
 false => rngs.internalExciter;
 1 => rngs.polyphony;
 3 => rngs.model;
-16 => rngs.note;
+64 => rngs.note;
 0.4 => rngs.structure;
 0.5 => rngs.brightness;
 0.0 => rngs.damping;
@@ -44,7 +48,33 @@ rngs.gain(0.5);  // safety first
 1::eon => now;
 ```
 
-See also the `examples` directory.
+See also the `examples` directory. The examples load the chugins built in this repository. If you also installed them, run the examples with `chuck --chugin-load:off`, or the two copies clash.
+
+### Latency or sound
+
+The modules process audio in small blocks at a fixed sample rate. Rngs, Clds and CldsP do the same by default, which keeps them in tune, gives them their real decay and buffer times, and uses less CPU. It adds a short delay. Turn it off when latency matters more:
+
+```chuck
+0 => rngs.blocks;  // one frame at a time at ChucK's rate, no added latency
+```
+
+Set these switches once at the start, changing them clears what's playing.
+
+| Switch | Chugins | Default | Other setting |
+| --- | --- | --- | --- |
+| `blocks` | Rngs, Clds, CldsP | 1: like the module | 0: no added latency, more CPU |
+| `moduleRate` | Clds, CldsP | 1: 32 kHz, like the module | 0: ChucK's rate, brighter, shorter buffer, less CPU |
+| `stereo` | Clds, CldsP | 0: mono processing, stereo out, 2 s buffer | 1: true stereo, 1 s buffer, more CPU |
+| `lofi` | Clds, CldsP | 0: off | 1: 8 bit, half the rate, four times the buffer, needs `blocks` 1 |
+
+### Upgrading Rngs patches
+
+`tonic` now defaults to 0, so `note` is a plain MIDI note. It used to be 48. Patches that never set it need `48 => rngs.tonic;` to keep their pitch.
+
+### Triggers
+
+- Rngs: `strum()` plucks once per call. `autoStrum` plucks by itself: 1 on note changes, 2 on input onsets. `chord` (0 to 10) picks the chord for model 4 and the string synth.
+- Clds and CldsP: `trigger()` and `gate` are the module's trigger and gate inputs. What they do depends on the mode.
 
 ### Fewer partials
 
